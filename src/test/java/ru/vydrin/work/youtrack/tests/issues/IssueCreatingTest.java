@@ -6,6 +6,7 @@ import ru.vydrin.work.youtrack.components.issue.IssueDetails;
 import ru.vydrin.work.youtrack.pages.DashboardPage;
 import ru.vydrin.work.youtrack.pages.IssuesPage;
 import ru.vydrin.work.youtrack.util.AuthorizedTest;
+import ru.vydrin.work.youtrack.util.api.YouTrackApiClient;
 
 import java.util.UUID;
 
@@ -38,5 +39,7 @@ public class IssueCreatingTest extends AuthorizedTest {
                         "Некорректный идентификатор"
                 )
         );
+
+        YouTrackApiClient.fromProperties().deleteIssue(details.getIssueId());
     }
 }
