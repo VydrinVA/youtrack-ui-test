@@ -14,13 +14,13 @@ public class IssueStateMenu extends WebComponent {
     @FindBy(xpath="//div[@data-test='ring-popup' and @data-test-shown='true']")
     private WebElement popup;
 
-    @FindBy(xpath="//span[@data-test='ring-list-item-label' and normalize-space(.)='To do']/ancestor::button[1]")
+    @FindBy(xpath="//span[normalize-space(.)='To do']")
     private WebElement toDoButton;
 
-    @FindBy(xpath="//span[@data-test='ring-list-item-label' and normalize-space(.)='In Progress']/ancestor::button[1]")
+    @FindBy(xpath="//span[normalize-space(.)='In Progress']")
     private WebElement inProgressButton;
 
-    @FindBy(xpath="//span[@data-test='ring-list-item-label' and normalize-space(.)='Done']/ancestor::button[1]")
+    @FindBy(xpath="//span[normalize-space(.)='Done']")
     private WebElement doneButton;
 
     public IssueStateMenu(WebDriver driver) {

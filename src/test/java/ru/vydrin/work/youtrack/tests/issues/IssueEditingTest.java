@@ -36,7 +36,7 @@ public class IssueEditingTest extends AuthorizedTest {
 
         IssuesPage issuesPage = dashboardPage.sideMenu().openIssuePage();
 
-        IssueDetails issueDetails = issuesPage.getIssueDetails(0);
+        IssueDetails issueDetails = issuesPage.getIssueById(testIssue.idReadable());
 
         String newSummary = "Autotest-" + UUID.randomUUID();
 
@@ -51,7 +51,7 @@ public class IssueEditingTest extends AuthorizedTest {
 
         IssuesPage issuesPage = dashboardPage.sideMenu().openIssuePage();
 
-        IssueDetails issueDetails = issuesPage.getIssueDetails(0);
+        IssueDetails issueDetails = issuesPage.getIssueById(testIssue.idReadable());
 
         IssueStateMenu issueStateMenu = issueDetails.getIssueStateMenu();
 

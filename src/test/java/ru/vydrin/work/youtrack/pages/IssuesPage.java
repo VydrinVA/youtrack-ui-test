@@ -52,4 +52,10 @@ public class IssuesPage extends BasePage {
 
         return IssueDetails.fromIssuesTable(driver);
     }
+
+    public IssueDetails getIssueById(String id) {
+        driver.get("http://localhost:8888/issue/%s".formatted(id));
+
+        return IssueDetails.byLink(driver);
+    }
 }

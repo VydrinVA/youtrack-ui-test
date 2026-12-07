@@ -12,6 +12,8 @@ public class IssueDetails extends WebComponent {
 
     private static final By ISSUE_CONTAINER = By.xpath("//div[@data-test='issue-container']");
 
+    private static final By PAGE_CONTAINER = By.xpath("//div[@id='react-root']");
+
     @FindBy(xpath="//h1[@data-test='ticket-summary']")
     private WebElement summary;
 
@@ -43,6 +45,10 @@ public class IssueDetails extends WebComponent {
 
     public static IssueDetails fromIssuesTable(WebDriver driver) {
         return new IssueDetails(driver, ISSUE_CONTAINER);
+    }
+
+    public static IssueDetails byLink(WebDriver driver) {
+        return new IssueDetails(driver, PAGE_CONTAINER);
     }
 
     public String getSummary() {

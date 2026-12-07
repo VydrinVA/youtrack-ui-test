@@ -33,15 +33,11 @@ public class LoginDialog extends WebComponent {
         switchToAuthFrame();
 
         try {
-            wait.until(
-                    ExpectedConditions.visibilityOf(usernameField)
-            ).sendKeys(username);
+            wait.until(ExpectedConditions.visibilityOf(usernameField)).sendKeys(username);
 
-            passwordField.sendKeys(password);
+            wait.until(ExpectedConditions.visibilityOf(passwordField)).sendKeys(password);
 
-            wait.until(
-                    ExpectedConditions.elementToBeClickable(loginButton)
-            ).click();
+            wait.until(ExpectedConditions.elementToBeClickable(loginButton)).click();
 
         } finally {
             driver.switchTo().defaultContent();
