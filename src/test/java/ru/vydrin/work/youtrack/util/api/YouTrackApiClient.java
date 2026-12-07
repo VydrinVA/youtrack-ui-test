@@ -128,9 +128,7 @@ public class YouTrackApiClient {
                                 + "\nОтвет: " + response.body()
                 );
             }
-
             return response;
-
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             throw new IllegalStateException("HTTP-запрос был прерван", e);

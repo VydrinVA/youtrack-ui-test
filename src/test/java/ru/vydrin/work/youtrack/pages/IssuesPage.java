@@ -13,26 +13,15 @@ import java.util.List;
 
 public class IssuesPage extends BasePage {
 
-    private final WebDriverWait wait;
-
     @FindBy(xpath="//tbody[@data-test='ring-table-body']")
     private WebElement issuesTable;
 
     @FindBy(xpath="//a[@href='newIssue']")
     private WebElement newIssueButton;
 
-    private final By issueLinks = By.cssSelector(
-            "tbody[data-test='ring-table-body'] " +
-                    "tr[data-test^='ring-table-row'] a"
-    );
-
     public IssuesPage(WebDriver driver){
         super(driver);
         PageFactory.initElements(driver, this);
-        this.wait = new WebDriverWait(
-                driver,
-                Duration.ofSeconds(10)
-        );
     }
 
     public CreateIssue createIssue() {

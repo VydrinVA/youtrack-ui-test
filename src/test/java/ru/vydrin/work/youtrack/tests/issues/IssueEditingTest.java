@@ -55,19 +55,19 @@ public class IssueEditingTest extends AuthorizedTest {
 
         IssueStateMenu issueStateMenu = issueDetails.getIssueStateMenu();
 
-        issueStateMenu.changeState("In Progress");
+        issueStateMenu.changeStateToInProgress();
 
         assertEquals("In Progress", issueDetails.getState());
 
         issueStateMenu = issueDetails.getIssueStateMenu();
 
-        issueStateMenu.changeState("Done");
+        issueStateMenu.changeStateToDone();
 
         assertEquals("Done", issueDetails.getState());
 
         issueStateMenu = issueDetails.getIssueStateMenu();
 
-        issueStateMenu.changeState("To do");
+        issueStateMenu.changeStateToToDo();
 
         assertEquals("To do", issueDetails.getState());
     }

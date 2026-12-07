@@ -5,16 +5,9 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
+import ru.vydrin.work.youtrack.components.common.WebComponent;
 
-import java.time.Duration;
-
-public class CreateIssue {
-
-    private final WebDriver driver;
-
-    private final WebDriverWait wait;
-
+public class CreateIssue extends WebComponent {
     @FindBy(xpath="//textarea[@data-test='summary']")
     private WebElement summary;
 
@@ -22,12 +15,8 @@ public class CreateIssue {
     private WebElement createButton;
 
     public CreateIssue(WebDriver driver) {
-        this.driver = driver;
+        super(driver);
         PageFactory.initElements(driver, this);
-        this.wait = new WebDriverWait(
-                driver,
-                Duration.ofSeconds(10)
-        );
     }
 
     public IssueDetails createIssue(String summaryText) {

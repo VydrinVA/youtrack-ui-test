@@ -1,33 +1,30 @@
 package ru.vydrin.work.youtrack.components.issue;
 
 import org.openqa.selenium.*;
+import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
+import ru.vydrin.work.youtrack.components.common.WebComponent;
 
-import java.time.Duration;
+public class IssueDetails extends WebComponent {
 
-public class IssueDetails {
+    private static final By CREATE_DIALOG = By.xpath("//div[@role='dialog']");
 
-    private final WebDriver driver;
+    private static final By ISSUE_CONTAINER = By.xpath("//div[@data-test='issue-container']");
 
-    private final WebDriverWait wait;
+    @FindBy(xpath="//h1[@data-test='ticket-summary']")
+    private WebElement summary;
 
-    private final By containerLocator;
+    @FindBy(xpath="//a[@data-test='ring-link' and starts-with(text(), 'DEMO-')]")
+    private WebElement issueId;
 
-    private static final By CREATE_DIALOG = By.cssSelector("[role='dialog']");
+    @FindBy(xpath="//div[@data-test='field' and @aria-label='State']//button[@role='combobox']")
+    private WebElement stateLocator;
 
-    private static final By ISSUE_CONTAINER = By.cssSelector("[data-test='issue-container']");
-
-    private static final By SUMMARY = By.cssSelector("[data-test='ticket-summary']");
-
-    private static final By ISSUE_ID = By.cssSelector("a[data-test='ring-link'][href^='issue/']");
-
-    private static final By stateLocator = By.cssSelector("[data-test='field'][aria-label='State'] button[role='combobox']");
+    @FindBy(xpath = "//button[@data-test='edit-issue-button']")
+    private WebElement editButton;
 
     private final By saveButtonLocator = By.xpath("//button[@data-test='save-button']");
-
-    private final By editButtonLocator = By.xpath("//button[@data-test='edit-issue-button']");
 
     private final By summaryTextareaLocator = By.xpath("//textarea[@data-test='summary']");
 
@@ -35,19 +32,8 @@ public class IssueDetails {
             WebDriver driver,
             By containerLocator
     ) {
-        this.driver = driver;
-        this.containerLocator = containerLocator;
-        this.wait = new WebDriverWait(
-                driver,
-                Duration.ofSeconds(10)
-        );
-
-        wait.until(
-                ExpectedConditions.visibilityOfElementLocated(
-                        containerLocator
-                )
-        );
-
+        super(driver);
+        wait.until(ExpectedConditions.visibilityOfElementLocated(containerLocator));
         PageFactory.initElements(driver, this);
     }
 
@@ -59,46 +45,18 @@ public class IssueDetails {
         return new IssueDetails(driver, ISSUE_CONTAINER);
     }
 
-    private String getVisibleText(By locator) {
-        return wait
-                .ignoring(StaleElementReferenceException.class)
-                .until(d -> {
-                    for (WebElement container :
-                            d.findElements(containerLocator)) {
-
-                        if (!container.isDisplayed()) {
-                            continue;
-                        }
-
-                        for (WebElement element :
-                                container.findElements(locator)) {
-
-                            if (element.isDisplayed()) {
-                                String text = element.getText().trim();
-
-                                if (!text.isEmpty()) {
-                                    return text;
-                                }
-                            }
-                        }
-                    }
-
-                    return null;
-                });
-    }
-
     public String getSummary() {
-        return getVisibleText(SUMMARY);
+        return wait.until(ExpectedConditions.visibilityOf(summary)).getText();
     }
 
     public String getIssueId() {
-        return getVisibleText(ISSUE_ID);
+        return wait.until(ExpectedConditions.visibilityOf(issueId)).getText();
     }
 
     public void setSummary(String newSummary) {
-        wait.until(ExpectedConditions.elementToBeClickable(editButtonLocator));
+        wait.until(ExpectedConditions.elementToBeClickable(editButton));
 
-        driver.findElement(editButtonLocator).click();
+        editButton.click();
 
         wait.until(ExpectedConditions.elementToBeClickable(summaryTextareaLocator));
 
@@ -110,11 +68,8 @@ public class IssueDetails {
     }
 
     public String getState() {
-        return wait.until(
-                ExpectedConditions.visibilityOfElementLocated(
-                        stateLocator
-                )
-        ).getDomAttribute("aria-label");
+        return wait.until(ExpectedConditions.visibilityOf(stateLocator))
+                .getDomAttribute("aria-label");
     }
 
     public IssueStateMenu getIssueStateMenu() {

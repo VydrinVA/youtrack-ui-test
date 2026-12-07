@@ -5,21 +5,14 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
-import java.time.Duration;
-
-public class UserMenu {
-    private final WebDriverWait wait;
-
+public class UserMenu extends WebComponent {
     @FindBy(xpath="//button[normalize-space(.)='Log out']")
     private WebElement logoutButton;
 
     public UserMenu(WebDriver driver) {
+        super(driver);
         PageFactory.initElements(driver, this);
-        this.wait = new WebDriverWait(
-                driver, Duration.ofSeconds(10)
-        );
     }
 
     public boolean isLogoutAvailable() {
@@ -30,11 +23,7 @@ public class UserMenu {
 
     public void logout() {
         wait.until(
-                ExpectedConditions.elementToBeClickable(
-                        logoutButton
-                )
+                ExpectedConditions.elementToBeClickable(logoutButton)
         ).click();
-
-
     }
 }

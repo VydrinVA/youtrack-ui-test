@@ -7,15 +7,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
-import java.time.Duration;
-
-public class LoginDialog {
-
-    private final WebDriver driver;
-
-    private final WebDriverWait wait;
+public class LoginDialog extends WebComponent {
 
     @FindBy(css = "[data-test='username-field']")
     private WebElement usernameField;
@@ -26,19 +19,13 @@ public class LoginDialog {
     @FindBy(css = "button.auth-button[type='submit']")
     private WebElement loginButton;
 
-    private final By errorLocator =
-            By.cssSelector(".header__text__error");
+    private final By errorLocator = By.xpath("//div[@data-test='error-message']");
 
     @FindBy(xpath="//iframe[@class='ring-ui-manager-iFrame_ca3c']")
     private WebElement authFrame;
 
     public LoginDialog(WebDriver driver) {
-        this.driver = driver;
-
-        this.wait = new WebDriverWait(
-                driver, Duration.ofSeconds(10)
-        );
-
+        super(driver);
         PageFactory.initElements(driver, this);
     }
 
@@ -61,20 +48,12 @@ public class LoginDialog {
         }
     }
 
-    public String errorMessage() {
+    public String getErrorMessage() {
         switchToAuthFrame();
 
         try {
-            return wait
-                    .ignoring(StaleElementReferenceException.class)
-                    .until(d -> {
-                        String text = d.findElement(errorLocator)
-                                .getText()
-                                .trim();
-
-                        return text.isEmpty() ? null : text;
-                    });
-
+            return wait.until(ExpectedConditions.visibilityOfElementLocated(errorLocator))
+                    .getText();
         } finally {
             driver.switchTo().defaultContent();
         }
@@ -87,10 +66,6 @@ public class LoginDialog {
     private void switchToAuthFrame() {
         driver.switchTo().defaultContent();
 
-        wait.until(
-                ExpectedConditions.frameToBeAvailableAndSwitchToIt(
-                        authFrame
-                )
-        );
+        wait.until(ExpectedConditions.frameToBeAvailableAndSwitchToIt(authFrame));
     }
 }

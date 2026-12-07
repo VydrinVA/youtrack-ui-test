@@ -3,50 +3,46 @@ package ru.vydrin.work.youtrack.components.issue;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Quotes;
-import org.openqa.selenium.support.ui.WebDriverWait;
+import ru.vydrin.work.youtrack.components.common.WebComponent;
 
-import java.time.Duration;
+public class IssueStateMenu extends WebComponent {
 
-public class IssueStateMenu {
+    @FindBy(xpath="//div[@data-test='ring-popup' and @data-test-shown='true']")
+    private WebElement popup;
 
-    private final WebDriverWait wait;
+    @FindBy(xpath="//span[@data-test='ring-list-item-label' and normalize-space(.)='To do']/ancestor::button[1]")
+    private WebElement toDoButton;
 
-    private static final By POPUP = By.cssSelector("[data-test='ring-popup'][data-test-shown='true']");
+    @FindBy(xpath="//span[@data-test='ring-list-item-label' and normalize-space(.)='In Progress']/ancestor::button[1]")
+    private WebElement inProgressButton;
+
+    @FindBy(xpath="//span[@data-test='ring-list-item-label' and normalize-space(.)='Done']/ancestor::button[1]")
+    private WebElement doneButton;
 
     public IssueStateMenu(WebDriver driver) {
-        this.wait = new WebDriverWait(
-                driver,
-                Duration.ofSeconds(10)
-        );
+        super(driver);
 
-        wait.until(
-                ExpectedConditions.visibilityOfElementLocated(POPUP)
-        );
+        PageFactory.initElements(driver, this);
+
+        wait.until(ExpectedConditions.visibilityOf(popup));
     }
 
-    public void changeState(String state) {
+    public void changeStateToToDo() {
+        wait.until(ExpectedConditions.elementToBeClickable(toDoButton))
+                .click();
+    }
 
-        By optionLocator = By.xpath(
-                ".//span[@data-test='ring-list-item-label' " +
-                        "and normalize-space(.)=" +
-                        Quotes.escape(state) +
-                        "]/ancestor::button[1]"
-        );
+    public void changeStateToInProgress() {
+        wait.until(ExpectedConditions.elementToBeClickable(inProgressButton))
+                .click();
+    }
 
-        WebElement popup = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(POPUP)
-        );
-
-        WebElement button = popup.findElement(optionLocator);
-
-        wait.until(
-                ExpectedConditions.elementToBeClickable(button)
-        ).click();
-
-        wait.until(
-                ExpectedConditions.invisibilityOfElementLocated(POPUP)
-        );
+    public void changeStateToDone() {
+        wait.until(ExpectedConditions.elementToBeClickable(doneButton))
+                .click();
     }
 }

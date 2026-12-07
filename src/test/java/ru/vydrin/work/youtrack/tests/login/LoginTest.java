@@ -56,7 +56,7 @@ public class LoginTest extends BaseTest {
 
         loginDialog.login(login, password);
 
-        assertThat(loginDialog.errorMessage())
+        assertThat(loginDialog.getErrorMessage())
                 .isEqualTo("Incorrect username or password.");
     }
 }

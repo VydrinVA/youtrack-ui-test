@@ -6,16 +6,9 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import ru.vydrin.work.youtrack.pages.IssuesPage;
 
-import java.time.Duration;
-
-public class SideMenu {
-
-    private final WebDriver driver;
-
-    private final WebDriverWait wait;
+public class SideMenu extends WebComponent {
 
     @FindBy(xpath="//button[normalize-space(.)='Log in']")
     private WebElement loginButton;
@@ -23,12 +16,12 @@ public class SideMenu {
     @FindBy(xpath="//a[@href='issues']")
     private WebElement issues;
 
+    @FindBy(xpath="//*[@data-test='ring-dropdown ring-profile']//button[@aria-haspopup='true']")
+    private WebElement userButton;
+
     public SideMenu(WebDriver driver) {
-        this.driver = driver;
+        super(driver);
         PageFactory.initElements(driver, this);
-        this.wait = new WebDriverWait(
-                driver, Duration.ofSeconds(10)
-        );
     }
 
     public LoginDialog openLoginDialog() {
@@ -41,20 +34,11 @@ public class SideMenu {
         return new LoginDialog(driver);
     }
 
-    private By userButton(String displayName) {
-        return By.xpath(
-                "//button[@aria-haspopup='true']" +
-                        "[.//span[normalize-space(.)='" + displayName + "']]"
-        );
-    }
-
     public void waitUntilAuthenticated(String displayName) {
         driver.switchTo().defaultContent();
 
         wait.until(
-                ExpectedConditions.visibilityOfElementLocated(
-                        userButton(displayName)
-                )
+                ExpectedConditions.visibilityOf(userButton)
         );
     }
 
@@ -62,9 +46,7 @@ public class SideMenu {
         driver.switchTo().defaultContent();
 
         wait.until(
-                ExpectedConditions.elementToBeClickable(
-                        userButton(displayName)
-                )
+                ExpectedConditions.elementToBeClickable(userButton)
         ).click();
 
         return new UserMenu(driver);
@@ -74,9 +56,7 @@ public class SideMenu {
         driver.switchTo().defaultContent();
 
         wait.until(
-                ExpectedConditions.elementToBeClickable(
-                        issues
-                )
+                ExpectedConditions.elementToBeClickable(issues)
         ).click();
 
         return new IssuesPage(driver);
