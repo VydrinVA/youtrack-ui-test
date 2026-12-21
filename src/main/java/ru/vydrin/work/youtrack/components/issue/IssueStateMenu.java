@@ -3,7 +3,6 @@ package ru.vydrin.work.youtrack.components.issue;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import ru.vydrin.work.youtrack.components.common.WebComponent;
 

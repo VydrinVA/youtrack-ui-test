@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class AgileTest extends BaseTest {
 
     @Test
-    void shouldCreateNewCard() throws InterruptedException {
+    void shouldCreateNewCard() {
         String summary = "Autotest-" + UUID.randomUUID();
 
         DashboardPage dashboardPage = new DashboardPage(driver);

@@ -4,17 +4,14 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
-import ru.vydrin.work.youtrack.components.common.LoginDialog;
 import ru.vydrin.work.youtrack.components.issue.CreateIssue;
 import ru.vydrin.work.youtrack.components.issue.IssueDetails;
 import ru.vydrin.work.youtrack.components.issue.IssueStateMenu;
 import ru.vydrin.work.youtrack.pages.DashboardPage;
 import ru.vydrin.work.youtrack.pages.IssuesPage;
-import ru.vydrin.work.youtrack.util.PropertiesManager;
 import ru.vydrin.work.youtrack.api.TestIssue;
 import ru.vydrin.work.youtrack.api.YouTrackApiClient;
 
-import java.util.Properties;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
